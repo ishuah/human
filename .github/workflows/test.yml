@@ -1,0 +1,32 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      # Ubuntu images can ship without man pages; the CLI tests need real ones
+      # so that the groff rendering path gets exercised.
+      - name: Install man pages
+        if: runner.os == 'Linux'
+        run: |
+          sudo rm -f /etc/dpkg/dpkg.cfg.d/excludes
+          sudo apt-get update
+          sudo apt-get install -y --reinstall man-db groff-base tar coreutils grep
+          man -w tar
+
+      - run: go vet ./...
+      - run: go test -v ./...

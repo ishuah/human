@@ -1,0 +1,46 @@
+TAR(1)                           GNU TAR Manual                          TAR(1)
+
+NAME
+       tar - an archiving utility
+
+SYNOPSIS
+       tar {A|c|d|r|t|u|x}[GnSkUWOmpsMBiajJzZhPlRvwo] [ARG...]
+
+OPTIONS
+   Operation mode
+       -x, --extract, --get
+              Extract files from an archive.  Arguments are optional.
+
+       -c, --create
+              Create a new archive.
+
+   Compression options
+       -z, --gzip, --gunzip, --ungzip
+              Filter the archive through gzip(1).
+
+   Device selection and switching
+       -f, --file=ARCHIVE
+              Use archive file or device ARCHIVE.  If this option is not
+              given, tar will first examine the environment variable `TAPE'.
+
+       --color[=WHEN]
+              Colorize the output.
+
+   Informative output
+       -v, --verbose
+              Verbosely list files processed.  Each instance of this option
+              on the command line increases the verbosity level by one.
+
+              The second paragraph should not appear in the summary.
+
+EXAMPLES
+       Create archive.tar from files foo and bar.
+              tar -cf archive.tar foo bar
+
+       --this-is-an-example-line-with-nothing-under-it
+       Done.
+
+SEE ALSO
+       bzip2(1), gzip(1)
+
+GNU TAR 1.35                      2023-07-18                           TAR(1)
